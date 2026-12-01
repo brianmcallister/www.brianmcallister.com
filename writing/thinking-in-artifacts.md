@@ -1,6 +1,8 @@
 ---
 title: Thinking in Artifacts
 date: 2026-11-22
+image: /images/thinking-in-artifacts/00-hero@2x.png
+image_alt: A chat hands a file to the next chat, carrying its context forward.
 description: Why ending each AI session with a file beats living in the chat, and how that habit leads to handing real work to agents.
 ---
 

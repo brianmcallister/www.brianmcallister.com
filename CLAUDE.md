@@ -14,7 +14,7 @@ Brian's personal site, deployed on Vercel. It is static pages in `public/` plus 
 - `npm run check` serves the built site and checks every page in the sitemap for accessibility violations, console and Content-Security-Policy errors, broken images, and missing or wrong search metadata. Run `npm run build` first, and `npx playwright install chromium` once.
 - `npm run lighthouse` scores every page with Lighthouse CI against the built site.
 
-CI runs both on every pull request and push to `main`, in `.github/workflows/site-checks.yml`, and publishes the Lighthouse scores to the `badges` branch for the README's badges. There is no linter or formatter. After changing the build script, run `npm run build` and `npm run check`.
+CI runs both on every pull request and push to `main`, in `.github/workflows/site-checks.yml`, and publishes the Lighthouse scores to the `badges` branch for the README's badges. `.github/workflows/dependabot-auto-merge.yml` turns on auto-merge for Dependabot's patch and minor updates, so they squash-merge once `check` passes. There is no linter or formatter. After changing the build script, run `npm run build` and `npm run check`.
 
 ## Architecture
 

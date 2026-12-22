@@ -59,11 +59,25 @@ body > header {
   padding: 28px 8px 24px;
 }
 
+/* The labels match the text in size and weight, and are only a little
+   dimmer. */
 .content strong {
-  color: #9aa3ad;
+  color: #a9b0b7;
   display: block;
-  font-size: 0.875rem;
   font-weight: 400;
+}
+
+/* One item per line. The lines within an item sit closer together than the
+   items do, so a wrapped title still reads as one item. */
+.content ul {
+  line-height: 1.25;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.content li {
+  margin-top: 0.35em;
 }
 
 .content a {

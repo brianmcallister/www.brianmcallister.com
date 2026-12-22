@@ -82,9 +82,10 @@ body > header {
 }
 
 .content li:not(:last-child)::after {
-  background: url(/diamond.svg) right center / 0.42em no-repeat;
+  background: url(/diamond.svg) right center / 0.35em no-repeat;
   content: '\00a0';
-  padding-right: 0.42em;
+  margin: 0 0.1em;
+  padding-right: 0.35em;
 }
 
 .content a {

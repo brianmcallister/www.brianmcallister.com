@@ -82,20 +82,24 @@ body > header {
 }
 
 .content li:not(:last-child)::after {
-  background: url(/diamond.svg) right center / 0.5em no-repeat;
+  background: url(/diamond.svg) right center / 0.42em no-repeat;
   content: '\00a0';
-  padding-right: 0.5em;
+  padding-right: 0.42em;
 }
 
 .content a {
   color: var(--main-color);
-  transition: background-color 0.1s ease;
+  transition:
+    background-color 0.1s ease,
+    text-decoration-color 0.1s ease;
+  text-decoration-color: rgb(222 222 222 / 50%);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
 }
 
 .content a:hover {
   background-color: #dadacc31;
+  text-decoration-color: currentcolor;
 }
 
 .group + .group {

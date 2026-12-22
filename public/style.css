@@ -1,6 +1,6 @@
 /* On phones and tablets the photo is a band across the top with the text
-   below it. On wider screens they sit side by side, two thirds photo and
-   one third text, and the photo stays put if the text has to scroll. */
+   below it. On wider screens they sit side by side, five eighths photo
+   and three eighths text, and the photo stays put if the text has to scroll. */
 body {
   -webkit-font-smoothing: antialiased;
   background: var(--bg-color);
@@ -67,9 +67,9 @@ body > header {
   font-weight: 400;
 }
 
-/* The items flow together as a run of text, with a dim dot between them.
-   The non-breaking space keeps each dot on the line of the item before it,
-   and the empty alt text keeps screen readers from announcing it. */
+/* The items flow together as a run of text, with a dim slash between them.
+   The non-breaking space keeps each slash on the line of the item before
+   it, and the empty alt text keeps screen readers from announcing it. */
 .content ul {
   list-style: none;
   margin: 0;
@@ -82,9 +82,8 @@ body > header {
 
 .content li:not(:last-child)::after {
   color: #a9b0b7;
-  content: '\00a0\00b7';
-  content: '\00a0\00b7' / '';
-  font-weight: 800;
+  content: '\00a0/';
+  content: '\00a0/' / '';
 }
 
 .content a {
@@ -150,7 +149,7 @@ body > header {
   body {
     align-items: start;
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
   }
 
   body > header {

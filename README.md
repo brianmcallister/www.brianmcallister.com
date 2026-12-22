@@ -47,7 +47,7 @@ The patchwork at the top of each post is drawn by `public/patchwork.js` from til
 
 ### Search and sharing
 
-Each post gets a canonical URL, Open Graph and Twitter card tags for link previews, and JSON-LD describing it as an article. Its preview image is the first image in the post, or set one in the header with `image: /images/my-post/cover.png`. The home page has the same tags, with `public/og/home.jpg` as its image, and JSON-LD describing you as a person.
+Each post gets a canonical URL, Open Graph and Twitter card tags for link previews, and JSON-LD describing it as an article. Its preview image is the first image in the post, or set one in the header with `image: /images/my-post/cover.png`. The image's size is sent with it, and its alt text is the description it has in the post. For a cover that isn't also in the post, add `image_alt:` to the header with a description, or the build stops. The home page has the same tags, with `public/og/home.jpg` as its image, and JSON-LD describing you as a person.
 
 The build also writes `sitemap.xml` and an RSS feed at `feed.xml`, both newest first and without drafts. `robots.txt` points crawlers to the sitemap. `vercel.json` redirects `brianmcallister.com` and the project's `vercel.app` address to `www.brianmcallister.com`, and URLs with a trailing slash to the same URL without one, so each page has one address.
 

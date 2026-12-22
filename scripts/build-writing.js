@@ -8,6 +8,8 @@
 //   title: My post
 //   date: 2026-11-22
 //   description: Optional, for search results and link previews.
+//   image: Optional, the link preview image, like /images/my-post/cover.png.
+//   image_alt: Its alt text, if the image isn't also in the post.
 //   draft: true
 //   ---
 //
@@ -30,6 +32,7 @@ const includeDrafts = process.env.VERCEL_ENV !== 'production';
 const SITE = 'https://www.brianmcallister.com';
 const AUTHOR = 'Brian Wm. McAllister';
 const DEFAULT_IMAGE = '/og/home.jpg';
+const DEFAULT_IMAGE_ALT = 'Three surfers waiting in the sea beneath a rocky island at sunset.';
 
 const escapeHtml = (text) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -120,17 +123,23 @@ const imageSize = (buffer) => {
   return null;
 };
 
+// Reads the width and height of an image under public/, or stops the build
+// if it's missing.
+const localImageSize = (src) => {
+  let buffer;
+  try {
+    buffer = readFileSync(join(root, 'public', decodeURIComponent(src)));
+  } catch {
+    throw new Error(`Image ${src} not found. Put it in public${src}.`);
+  }
+  return imageSize(buffer);
+};
+
 const renderImage = (alt, src, title) => {
   let size = '';
 
   if (src.startsWith('/')) {
-    let buffer;
-    try {
-      buffer = readFileSync(join(root, 'public', decodeURIComponent(src)));
-    } catch {
-      throw new Error(`Image ${src} not found. Put it in public${src}.`);
-    }
-    const dimensions = imageSize(buffer);
+    const dimensions = localImageSize(src);
     if (dimensions) {
       size = ` width="${dimensions[0]}" height="${dimensions[1]}"`;
     }
@@ -375,9 +384,25 @@ const renderMarkdown = (markdown) => {
 //
 // Each post gets a canonical URL, Open Graph and Twitter card tags for link
 // previews, and JSON-LD describing it as an article. Its preview image is
-// the header's `image`, if set, or else the post's first image on the site.
+// the header's `image`, if set, or else the post's first image on the site,
+// or else the home page's photo. The image's size is sent so platforms can
+// lay out the card on the first share, and its alt text is the header's
+// `image_alt`, or else the description the image has where it appears in
+// the post.
 
 const firstImage = (body) => body.match(/^!\[[^\]]*\]\((\/[^)\s]+)\)/m)?.[1];
+
+const altFor = (src, body) =>
+  [...body.matchAll(/^!\[([^\]]*)\]\(([^)\s]+)\)/gm)].find((match) => match[2] === src)?.[1];
+
+const previewImage = ({ image, image_alt: imageAlt }, slug, body) => {
+  const src = image || firstImage(body) || DEFAULT_IMAGE;
+  const alt = imageAlt || altFor(src, body) || (src === DEFAULT_IMAGE ? DEFAULT_IMAGE_ALT : '');
+  if (!alt) {
+    throw new Error(`${slug}: the preview image ${src} needs alt text. Add an image_alt line to the header.`);
+  }
+  return { url: absolute(src), size: localImageSize(src), alt: smartQuotes(alt) };
+};
 
 const absolute = (path) => new URL(path, SITE).href;
 
@@ -385,9 +410,16 @@ const absolute = (path) => new URL(path, SITE).href;
 // in a title from ending it early.
 const jsonLd = (data) => JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
 
-const renderMeta = ({ title, date, description, image }, slug, body) => {
+const renderMeta = (data, slug, body) => {
+  const { title, date, description } = data;
   const url = `${SITE}/writing/${slug}`;
-  const imageUrl = absolute(image || firstImage(body) || DEFAULT_IMAGE);
+  const preview = previewImage(data, slug, body);
+  const imageUrl = preview.url;
+  const imageSizeTags = preview.size
+    ? `
+    <meta property="og:image:width" content="${preview.size[0]}" />
+    <meta property="og:image:height" content="${preview.size[1]}" />`
+    : '';
   const text = escapeHtml(smartQuotes(description || title));
   const heading = escapeHtml(smartQuotes(title));
   const article = {
@@ -410,13 +442,15 @@ const renderMeta = ({ title, date, description, image }, slug, body) => {
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${heading}" />
     <meta property="og:description" content="${text}" />
-    <meta property="og:image" content="${imageUrl}" />
+    <meta property="og:image" content="${imageUrl}" />${imageSizeTags}
+    <meta property="og:image:alt" content="${escapeHtml(preview.alt)}" />
     <meta property="article:published_time" content="${date}" />
     <meta property="article:author" content="${SITE}/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${heading}" />
     <meta name="twitter:description" content="${text}" />
     <meta name="twitter:image" content="${imageUrl}" />
+    <meta name="twitter:image:alt" content="${escapeHtml(preview.alt)}" />
     <script type="application/ld+json">
 ${jsonLd(article)}
     </script>`;

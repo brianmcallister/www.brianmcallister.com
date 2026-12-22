@@ -102,7 +102,7 @@ const checkMetadata = async (page, url, name) => {
     fail(name, 'does not link the RSS feed');
   }
 
-  for (const property of ['og:type', 'og:title', 'og:description', 'og:url', 'og:image']) {
+  for (const property of ['og:type', 'og:title', 'og:description', 'og:url', 'og:image', 'og:image:width', 'og:image:height', 'og:image:alt']) {
     if (!meta.og[property]) {
       fail(name, `is missing ${property}`);
     }

@@ -67,9 +67,10 @@ body > header {
   font-weight: 400;
 }
 
-/* The items flow together as a run of text, with a dim slash between them.
-   The non-breaking space keeps each slash on the line of the item before
-   it, and the empty alt text keeps screen readers from announcing it. */
+/* The items flow together as a run of text, with a small diamond between
+   them, like the logo's but with sides that curve in. It is a background in
+   the padding after a non-breaking space, so it stays on the line of the
+   item before it and screen readers have nothing to announce. */
 .content ul {
   list-style: none;
   margin: 0;
@@ -81,9 +82,9 @@ body > header {
 }
 
 .content li:not(:last-child)::after {
-  color: #a9b0b7;
-  content: '\00a0/';
-  content: '\00a0/' / '';
+  background: url(/diamond.svg) right center / 0.5em no-repeat;
+  content: '\00a0';
+  padding-right: 0.5em;
 }
 
 .content a {

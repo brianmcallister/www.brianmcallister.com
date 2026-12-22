@@ -67,17 +67,24 @@ body > header {
   font-weight: 400;
 }
 
-/* One item per line. The lines within an item sit closer together than the
-   items do, so a wrapped title still reads as one item. */
+/* The items flow together as a run of text, with a dim dot between them.
+   The non-breaking space keeps each dot on the line of the item before it,
+   and the empty alt text keeps screen readers from announcing it. */
 .content ul {
-  line-height: 1.25;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .content li {
-  margin-top: 0.35em;
+  display: inline;
+}
+
+.content li:not(:last-child)::after {
+  color: #a9b0b7;
+  content: '\00a0\00b7';
+  content: '\00a0\00b7' / '';
+  font-weight: 800;
 }
 
 .content a {

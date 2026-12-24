@@ -189,6 +189,17 @@ for (const url of urls) {
     fail(name, `console error: ${error}`);
   }
 
+  // Let fades finish, so axe doesn't measure the contrast of text that is
+  // still partly transparent.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+        .map((animation) => animation.finished.catch(() => {})),
+    ),
+  );
+
   const { violations } = await new AxeBuilder({ page }).analyze();
   for (const violation of violations) {
     const where = violation.nodes

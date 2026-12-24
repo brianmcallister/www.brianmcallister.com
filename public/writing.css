@@ -208,6 +208,22 @@ body {
   padding-left: 1em;
 }
 
+/* A note at the top of a post that was also published somewhere else, set
+   like a pull quote in the title's typeface. */
+.post__body .also-published {
+  border-bottom: 1px solid rgb(0 0 0 / 15%);
+  border-top: 1px solid rgb(0 0 0 / 15%);
+  color: var(--heading-color);
+  font-family: 'Karla', 'Karla fallback', sans-serif;
+  font-size: 1.35em;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  margin: 0 0 1.5em;
+  padding: 0.9em 0;
+  text-wrap: balance;
+}
+
 .post__body code {
   background: rgb(0 0 0 / 5%);
   border-radius: 4px;

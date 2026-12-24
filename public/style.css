@@ -1,47 +1,39 @@
+/* On phones and tablets the photo is a band across the top with the text
+   below it. On wider screens they sit side by side, five eighths photo
+   and three eighths text, and the photo stays put if the text has to scroll. */
 body {
   -webkit-font-smoothing: antialiased;
-  background: var(--bg-color) center / cover no-repeat;
+  background: var(--bg-color);
+  margin: 0;
+  min-height: 100vh;
+  /* The frame. The top and sides grow to clear the status bar and notch on
+     phones where the page runs edge to edge. */
+  padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px))
+    calc(16px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+  text-rendering: optimizeLegibility;
+}
+
+/* The photo, with the logo in its top right corner. The position keeps the
+   island and all three surfers in view when the sides are cropped. */
+body > header {
+  background: 46% center / cover no-repeat;
   background-image: url(/background.jpg);
   background-image: image-set(
     url(/background.avif) type('image/avif'),
     url(/background.webp) type('image/webp'),
     url(/background.jpg) type('image/jpeg')
   );
-  /* The frame, plus a band at the top that grows to cover the status bar
-     on phones where the page runs edge to edge. */
-  box-shadow:
-    inset 0 0 0 16px var(--bg-color),
-    inset 0 calc(16px + env(safe-area-inset-top, 0px)) 0 0 var(--bg-color);
-  /* One screen tall, with the text at the bottom. If larger text or zoom
-     makes the content taller than the screen, the page grows and scrolls
-     instead of cutting off the top. */
   display: flex;
-  flex-direction: column;
-  margin: 0;
-  min-height: 100vh;
-  padding: 0;
-  position: relative;
-  text-rendering: optimizeLegibility;
-  text-shadow: 0 1px 4px var(--bg-color);
-}
-
-/* The logo sits in its own row at the top, so with large text or zoom
-   the content flows below it instead of underneath. */
-body > header {
-  display: flex;
+  height: 45vh;
+  height: 45svh;
   justify-content: flex-end;
-  /* The content may tuck under the bottom of this row: the logo's box is
-     empty below the mark, and the content starts with padding. */
-  margin-bottom: -56px;
-  padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) 0 0;
+  min-height: 220px;
 }
 
 .logo {
   display: block;
-  height: 200px;
-  position: relative;
-  width: 200px;
-  z-index: 2;
+  height: 120px;
+  width: 120px;
 }
 
 .logo svg {
@@ -61,99 +53,88 @@ body > header {
 .content {
   color: var(--main-color);
   font-family: 'Karla', 'Karla fallback', sans-serif;
-  font-size: 1.875rem;
-  font-weight: 400;
-  padding: 40px;
-  padding-left: calc(40px + env(safe-area-inset-left, 0px));
-  padding-right: calc(40px + env(safe-area-inset-right, 0px));
-  /* On phones the page runs behind the browser toolbar and home
-     indicator. The extra padding keeps the text above them while the
-     photo and shade still reach the bottom of the screen. */
-  padding-bottom: calc(40px + 100vh - 100svh + env(safe-area-inset-bottom, 0px));
-  margin-top: auto;
-  position: relative;
-  z-index: 0;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  padding: 28px 8px 24px;
 }
 
-/* Darkens the photo behind the text so it stays readable over the bright
-   water. The fade starts --fade-start above the text box and eases in over
-   --fade, overlapping the first lines of text. */
-.content::before {
-  --fade: 260px;
-  --fade-start: 100px;
-  background: linear-gradient(
-    to bottom,
-    rgb(0 0 0 / 0%),
-    rgb(0 0 0 / 6%) calc(var(--fade) * 0.2),
-    rgb(0 0 0 / 18%) calc(var(--fade) * 0.4),
-    rgb(0 0 0 / 33%) calc(var(--fade) * 0.6),
-    rgb(0 0 0 / 46%) calc(var(--fade) * 0.8),
-    rgb(0 0 0 / 55%) var(--fade),
-    rgb(0 0 0 / 70%)
-  );
-  bottom: 16px;
-  content: '';
-  left: 16px;
-  position: absolute;
-  right: 16px;
-  top: calc(var(--fade-start) * -1);
-  z-index: -1;
-}
-
-/* The section labels have always rendered at the same weight as the
-   text, which the font's old 400 minimum used to do on its own. */
+/* The labels match the text in size and weight, and are only a little
+   dimmer. */
 .content strong {
+  color: #a9b0b7;
+  display: block;
   font-weight: 400;
+}
+
+/* The items flow together as a run of text, with a small diamond between
+   them, like the logo's but with sides that curve in. It is a background in
+   the padding after a non-breaking space, so it stays on the line of the
+   item before it and screen readers have nothing to announce. */
+.content ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.content li {
+  display: inline;
+}
+
+.content li:not(:last-child)::after {
+  background: url(/diamond.svg) right center / 0.35em no-repeat;
+  content: '\00a0';
+  margin: 0 0.1em;
+  padding-right: 0.35em;
 }
 
 .content a {
   color: var(--main-color);
-  transition: background-color 0.1s ease;
-  text-decoration-thickness: 2px;
+  transition:
+    background-color 0.1s ease,
+    text-decoration-color 0.1s ease;
+  text-decoration-color: rgb(222 222 222 / 50%);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
 }
 
 .content a:hover {
   background-color: #dadacc31;
+  text-decoration-color: currentcolor;
 }
 
-.group {
-  margin-top: 10px;
+.group + .group {
+  margin-top: 20px;
 }
 
 /* Now playing */
 
+/* The loading and loaded states share one grid cell, so they cross-fade in
+   place and the row is as tall as the album art from the start. */
 .now-playing {
-  position: relative;
+  align-items: center;
+  display: grid;
+  margin-top: 6px;
+  min-height: 50px;
 }
 
-.now-playing__loading {
+.now-playing__loading,
+.now-playing__rendered {
+  align-items: center;
   display: flex;
-  left: 0;
-  opacity: 1;
-  position: absolute;
-  top: 0;
+  grid-area: 1 / 1;
+  min-width: 0;
   transition: opacity 0.3s ease-out;
 }
 
 .now-playing__rendered {
   opacity: 0;
-  transition: opacity 0.3s ease-out;
-}
-
-/* Keeps the space after the "Now Playing" label from collapsing while
-   this is empty, so the row doesn't shift sideways when a track loads. */
-.now-playing__rendered:empty::before {
-  content: '\2060';
 }
 
 .now-playing__img {
+  flex: none;
   height: 50px;
-  left: 0;
-  margin-left: 5px;
-  margin-right: 10px;
-  position: absolute;
-  top: -5px;
-  vertical-align: middle;
+  margin-right: 12px;
   width: 50px;
 }
 
@@ -166,50 +147,31 @@ body > header {
   transition-delay: 0.1s;
 }
 
-.now-playing--song-playing .now-playing__rendered {
-  padding-left: 65px;
-}
-
 .now-playing .spinner {
   margin-right: 5px;
-  vertical-align: top;
 }
 
-@media screen and (max-width: 500px) {
+@media (min-width: 900px) {
+  body {
+    align-items: start;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  }
+
+  body > header {
+    height: calc(100vh - 32px);
+    position: sticky;
+    top: 16px;
+  }
+
   .logo {
-    height: 150px;
-    width: 150px;
+    height: 200px;
+    width: 200px;
   }
 
   .content {
-    font-size: 0.875rem;
-  }
-
-  .now-playing {
-    display: block;
-  }
-
-  .now-playing__loading {
-    align-items: center;
-    margin: 10px 0 0;
-    position: static;
-  }
-
-  .now-playing__rendered {
-    align-items: center;
-    left: 0;
-    position: absolute;
-    top: 0;
-  }
-
-  .now-playing__img {
-    float: left;
-    margin: 0 10px 0 0;
-    position: static;
-  }
-
-  .now-playing--song-playing .now-playing__rendered {
-    padding: 0;
+    font-size: clamp(1rem, 0.7rem + 0.55vw, 1.5rem);
+    padding: 24px 24px 24px 40px;
   }
 }
 
